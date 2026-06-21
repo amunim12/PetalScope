@@ -9,3 +9,5 @@ __pycache__/
 .venv/
 venv/
 README.assets/
+.mcp.json
+.claude/

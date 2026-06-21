@@ -25,5 +25,9 @@ Thumbs.db
 .vscode/
 .idea/
 
+# Local harness / MCP tooling (not part of the project)
+.mcp.json
+.claude/
+
 # Note: reports/figures/*.png and notebooks/*.ipynb ARE committed on purpose,
 # so the rendered analysis is visible directly on GitHub.

@@ -1,0 +1,17 @@
+# Convenience pin file (the package also declares these in pyproject.toml).
+# Exact versions used to produce the committed figures and notebooks.
+#
+# matplotlib is pinned to 3.11.0 deliberately: with seaborn 0.13.2 it gives a
+# warning-clean run, whereas 3.10.x reintroduces pyparsing deprecation noise.
+# scipy is required for seaborn's KDE (pairplot diagonal, histogram overlays).
+numpy==2.4.6
+pandas==3.0.3
+scipy==1.18.0
+matplotlib==3.11.0
+seaborn==0.13.2
+scikit-learn==1.9.0
+
+# Notebook generation + end-to-end execution.
+jupytext==1.19.3
+nbconvert==7.17.1
+ipykernel==7.3.0

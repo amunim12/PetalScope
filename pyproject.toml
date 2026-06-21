@@ -1,0 +1,54 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "petalscope"
+version = "1.0.0"
+description = "Exploratory data analysis and species classification on the classic Iris dataset."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Syed Abdul Munim UL Hasan" }]
+keywords = ["data-analysis", "eda", "machine-learning", "iris", "seaborn", "scikit-learn"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering :: Visualization",
+]
+dependencies = [
+    "numpy==2.4.6",
+    "pandas==3.0.3",
+    "scipy==1.18.0",
+    "matplotlib==3.11.0",
+    "seaborn==0.13.2",
+    "scikit-learn==1.9.0",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupytext==1.19.3", "nbconvert==7.17.1", "ipykernel==7.3.0"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+petalscope-eda = "petalscope.eda:main"
+petalscope-classify = "petalscope.classifier:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = [
+    # seaborn 0.13.2 passes `vert=` to matplotlib's bxp internally; the resulting
+    # deprecation is upstream, not ours, and hidden under default filters anyway.
+    "ignore:.*vert.*:DeprecationWarning",
+]

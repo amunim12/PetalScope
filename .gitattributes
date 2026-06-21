@@ -1,0 +1,5 @@
+# Normalize line endings: treat these as text and check out with LF everywhere.
+* text=auto eol=lf
+
+# Binary assets — never touch.
+*.png binary
